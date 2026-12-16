@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wswitch</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="settings.css">
+<script src="app.js" defer></script>
+<script src="usage.js" defer></script>
+</head>
+<body>
+<aside class="sidebar" aria-label="主导航">
+  <div class="brand"><span data-icon="brand"></span><span>wswitch</span></div>
+  <nav class="navigation" id="tabs" aria-label="工具"></nav>
+  <div class="sidebar-footer">
+  <button id="usage-nav" class="nav-item" onclick="showView('usage')" title="用量统计"><span data-icon="usage"></span><span>用量统计</span></button>
+  <button id="settings-nav" class="nav-item settings-nav" onclick="showView('settings')" title="设置"><span data-icon="settings"></span><span>设置</span></button>
+  </div>
+</aside>
+<main>
+  <section id="view-main" aria-labelledby="page-title">
+    <header class="header">
+      <div class="title-group"><h1 id="page-title">Codex</h1><span id="account-count" class="account-count"></span></div>
+      <div class="actions"><button data-busy="refresh" onclick="refreshAll()"><span data-icon="refresh"></span><span>刷新额度</span></button><button id="bulk-button" class="icon-button" onclick="toggleBulkMenu(this)" aria-label="批量操作" aria-haspopup="true" aria-expanded="false" title="批量操作（先勾选账号）">⋯</button><button id="cancel-login-button" class="danger" onclick="cancelLogin()" hidden>取消登录</button><button id="login-button" class="primary" onclick="addAccount()" aria-expanded="false" aria-controls="import-menu"></button></div>
+    </header>
+    <div id="content" aria-busy="true"><div class="empty">正在加载账号…</div></div>
+  </section>
+  <section id="view-settings" aria-labelledby="settings-title">
+    <header class="header"><h1 id="settings-title">设置</h1><button onclick="showView('main')">← 返回账号</button></header>
+      <section class="settings-section"><div class="section-heading"><h2>连接账号</h2><button id="settings-cancel-login" class="danger" onclick="cancelLogin()" hidden>取消登录</button></div><div class="provider-grid">
+        <article class="provider-tile"><span class="provider-mark" data-icon="codex"></span><h3>ChatGPT</h3><button onclick="login('login_chatgpt')">登录账号 <span aria-hidden="true">↗</span></button></article>
+        <article class="provider-tile"><span class="provider-mark" data-icon="google"></span><h3>Antigravity</h3><button onclick="login('login_google')">登录账号 <span aria-hidden="true">↗</span></button></article>
+        <article class="provider-tile"><span class="provider-mark" data-icon="claude"></span><h3>Claude</h3><button data-busy="capture" onclick="login('capture_claude')">保存当前登录</button></article>
+      </div><details class="quiet-help"><summary>登录方式</summary><p>ChatGPT / Antigravity 使用浏览器授权。Claude 需先在终端完成 /login，再保存当前登录。同账号再次登录会更新凭据。</p></details></section>
+      <section class="settings-section"><div class="section-heading"><h2>导入账号</h2><span class="section-note">重复账号自动合并</span></div><div class="import-actions">
+        <button data-busy="import" onclick="doImport('codex-manager')"><span>Codex-Manager</span><span aria-hidden="true">↓</span></button>
+        <button data-busy="import" onclick="doImport('sub2api')"><span>Sub2API</span><span aria-hidden="true">↓</span></button>
+        <button data-busy="import" onclick="doImport('antigravity')"><span>Antigravity</span><span aria-hidden="true">↓</span></button>
+        <button data-busy="import" onclick="doImport('cc-switch')"><span>cc-switch</span><span aria-hidden="true">↓</span></button>
+      </div></section>
+  </section>
+  <section id="view-usage" aria-labelledby="usage-title" hidden>
+    <header class="header"><div class="title-group"><h1 id="usage-title">用量统计</h1></div><div class="actions"><button id="float-widget-btn" type="button" onclick="toggleFloatWidget()" aria-pressed="false" title="显示或隐藏今日请求悬浮窗">悬浮窗</button><button data-busy="usage-refresh" onclick="loadUsage()"><span data-icon="refresh"></span>刷新</button></div></header>
+    <div class="usage-toolbar"><div class="usage-filters"><div id="usage-tools" class="period-buttons" aria-label="工具"></div><div id="usage-periods" class="period-buttons" aria-label="统计周期"></div></div><span id="usage-range" class="section-note"></span></div>
+    <div id="usage-feedback" class="usage-feedback" role="status" aria-live="polite"></div>
+    <div id="usage-results">
+    <div id="usage-summary" class="usage-summary" aria-live="polite"></div>
+    <section id="usage-chart" class="usage-chart" aria-label="用量趋势" hidden></section>
+    <div class="section-heading"><h2>账号明细</h2><span id="usage-accounts-count" class="section-note"></span></div>
+    <div id="monitor-stats"></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="profile-menu" class="menu" popover="auto" aria-label="账号操作"></div>
+<div id="import-menu" class="menu" popover="auto" aria-label="导入账号方式">
+  <button data-source="sub2api">Sub2API 文件导入</button>
+  <button data-source="codex-manager">Codex-Manager 文件导入</button>
+  <button data-source="cc-switch">cc-switch 文件导入</button>
+  <button data-source="antigravity">Antigravity 文件导入</button>
+  <button>登录 ChatGPT 账号</button>
+</div>
+<dialog id="usage-dialog" aria-labelledby="usage-heading">
+  <div class="dialog-head"><h2 id="usage-heading">用量详情</h2><button class="icon-button" onclick="closeUsage()" aria-label="关闭用量详情"><span data-icon="close"></span></button></div>
+  <p id="um-title" class="muted"></p><div class="tabs" id="um-tabs" aria-label="统计时段"></div><div id="um-body" class="stat-rows"></div><details id="um-exact" class="metric-detail"></details>
+</dialog>
+</body>
+</html>

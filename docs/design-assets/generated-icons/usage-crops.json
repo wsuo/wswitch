@@ -1,0 +1,58 @@
+{
+  "source_size": [
+    1774,
+    887
+  ],
+  "icons": [
+    {
+      "state": "default",
+      "cell": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "content_bounds": [
+        177,
+        233,
+        709,
+        690
+      ],
+      "component_areas": [
+        66550,
+        48860,
+        32084
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "state": "selected",
+      "cell": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "content_bounds": [
+        176,
+        233,
+        709,
+        692
+      ],
+      "component_areas": [
+        66392,
+        49117,
+        32125
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    }
+  ]
+}

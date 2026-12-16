@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+body {
+  display: inline-flex;
+  padding: 3px;
+}
+.float-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: rgba(24, 33, 51, 0.92);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 10px rgba(24, 33, 51, 0.08);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.float-pill:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(24, 33, 51, 0.14);
+}
+.float-pill.is-dragging {
+  cursor: grabbing;
+}
+.float-pill:focus-visible {
+  outline: 2px solid #2496fd;
+  outline-offset: 1px;
+}
+.float-label {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+.float-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+.float-unit {
+  font-size: 11px;
+  opacity: 0.72;
+}
+@media (prefers-color-scheme: dark) {
+  .float-pill {
+    color: rgba(248, 250, 252, 0.94);
+    background: rgba(20, 26, 38, 0.38);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  }
+  .float-pill:hover {
+    background: rgba(20, 26, 38, 0.74);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-pill { transition: none; }
+}

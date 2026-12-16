@@ -1,0 +1,507 @@
+{
+  "source_size": [
+    1122,
+    1402
+  ],
+  "method": "alpha>=192 component area>=64; union all retained parts; preserve 2px original antialias fringe; fit longest dimension to 104 on transparent 128 canvas",
+  "icons": [
+    {
+      "name": "codex",
+      "state": "default",
+      "cell": [
+        0,
+        0,
+        280,
+        280
+      ],
+      "content_bounds": [
+        57,
+        79,
+        267,
+        245
+      ],
+      "component_areas": [
+        3818,
+        3554,
+        3527
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "codex",
+      "state": "selected",
+      "cell": [
+        280,
+        0,
+        561,
+        280
+      ],
+      "content_bounds": [
+        39,
+        79,
+        246,
+        245
+      ],
+      "component_areas": [
+        3808,
+        3518,
+        3513
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "google",
+      "state": "default",
+      "cell": [
+        561,
+        0,
+        842,
+        280
+      ],
+      "content_bounds": [
+        52,
+        79,
+        215,
+        241
+      ],
+      "component_areas": [
+        11140
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "google",
+      "state": "selected",
+      "cell": [
+        842,
+        0,
+        1122,
+        280
+      ],
+      "content_bounds": [
+        41,
+        79,
+        204,
+        241
+      ],
+      "component_areas": [
+        11120
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "claude",
+      "state": "default",
+      "cell": [
+        0,
+        280,
+        280,
+        561
+      ],
+      "content_bounds": [
+        69,
+        55,
+        255,
+        242
+      ],
+      "component_areas": [
+        14078
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "claude",
+      "state": "selected",
+      "cell": [
+        280,
+        280,
+        561,
+        561
+      ],
+      "content_bounds": [
+        51,
+        56,
+        236,
+        243
+      ],
+      "component_areas": [
+        14042
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "settings",
+      "state": "default",
+      "cell": [
+        561,
+        280,
+        842,
+        561
+      ],
+      "content_bounds": [
+        40,
+        55,
+        228,
+        245
+      ],
+      "component_areas": [
+        17500
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "settings",
+      "state": "selected",
+      "cell": [
+        842,
+        280,
+        1122,
+        561
+      ],
+      "content_bounds": [
+        29,
+        55,
+        216,
+        245
+      ],
+      "component_areas": [
+        17508
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "brand",
+      "state": "default",
+      "cell": [
+        0,
+        561,
+        280,
+        841
+      ],
+      "content_bounds": [
+        64,
+        55,
+        262,
+        228
+      ],
+      "component_areas": [
+        5484,
+        5422,
+        2885,
+        2861
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "brand",
+      "state": "selected",
+      "cell": [
+        280,
+        561,
+        561,
+        841
+      ],
+      "content_bounds": [
+        45,
+        55,
+        242,
+        229
+      ],
+      "component_areas": [
+        5442,
+        5449,
+        2890,
+        2918
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "refresh",
+      "state": "default",
+      "cell": [
+        561,
+        561,
+        842,
+        841
+      ],
+      "content_bounds": [
+        43,
+        52,
+        224,
+        232
+      ],
+      "component_areas": [
+        6016,
+        6209
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "refresh",
+      "state": "selected",
+      "cell": [
+        842,
+        561,
+        1122,
+        841
+      ],
+      "content_bounds": [
+        32,
+        52,
+        213,
+        232
+      ],
+      "component_areas": [
+        6005,
+        6196
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "clock",
+      "state": "default",
+      "cell": [
+        0,
+        841,
+        280,
+        1122
+      ],
+      "content_bounds": [
+        58,
+        34,
+        263,
+        237
+      ],
+      "component_areas": [
+        11825,
+        2755
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "clock",
+      "state": "selected",
+      "cell": [
+        280,
+        841,
+        561,
+        1122
+      ],
+      "content_bounds": [
+        41,
+        35,
+        246,
+        237
+      ],
+      "component_areas": [
+        11808,
+        2720
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "check",
+      "state": "default",
+      "cell": [
+        561,
+        841,
+        842,
+        1122
+      ],
+      "content_bounds": [
+        58,
+        75,
+        236,
+        206
+      ],
+      "component_areas": [
+        7177
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "check",
+      "state": "selected",
+      "cell": [
+        842,
+        841,
+        1122,
+        1122
+      ],
+      "content_bounds": [
+        39,
+        75,
+        217,
+        205
+      ],
+      "component_areas": [
+        7198
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "warning",
+      "state": "default",
+      "cell": [
+        0,
+        1122,
+        280,
+        1402
+      ],
+      "content_bounds": [
+        57,
+        33,
+        262,
+        216
+      ],
+      "component_areas": [
+        11852,
+        1264,
+        604
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "warning",
+      "state": "selected",
+      "cell": [
+        280,
+        1122,
+        561,
+        1402
+      ],
+      "content_bounds": [
+        40,
+        32,
+        246,
+        216
+      ],
+      "component_areas": [
+        11951,
+        1272,
+        619
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "close",
+      "state": "default",
+      "cell": [
+        561,
+        1122,
+        842,
+        1402
+      ],
+      "content_bounds": [
+        57,
+        49,
+        211,
+        204
+      ],
+      "component_areas": [
+        11405
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "close",
+      "state": "selected",
+      "cell": [
+        842,
+        1122,
+        1122,
+        1402
+      ],
+      "content_bounds": [
+        47,
+        49,
+        200,
+        202
+      ],
+      "component_areas": [
+        11308
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/target
+/node_modules
+/reference
+/export
+/dist
+*.log
+src-tauri/target
+.ai/
+src-tauri/tauri.*.local.conf.json
