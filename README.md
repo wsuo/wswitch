@@ -12,7 +12,7 @@
 
 ### Windows 10 / 11 (x64)
 1. 下载 `wswitch_x.y.z_x64-setup.exe` 并双击安装（支持当前用户安装，无需管理员权限；若系统缺少 WebView2 Runtime 会自动补装）。
-2. 启动后常驻系统托盘，点击托盘图标可快速切换账号、刷新额度、开关悬浮窗或打开主界面。
+2. 启动后常驻系统托盘，左键弹出快速切号与今日遥测面板，右键提供精简原生菜单与悬浮窗开关。
 3. *注：安装包尚未做商业代码签名，若 Windows Defender SmartScreen 提示“未知发布者”，点击「更多信息 → 仍要运行」即可。*
 
 ### macOS (Apple Silicon)
@@ -26,7 +26,8 @@
 
 ## 核心特性
 
-- **系统托盘常驻**：macOS 为纯菜单栏 Accessory 模式（不占 Dock）；Windows 支持单实例唤起，关闭主窗口后保留托盘运行。
+- **系统托盘常驻与实时状态栏**：macOS 为纯菜单栏 Accessory 模式（不占 Dock），支持实时三工具配额图标与菜单栏百分比文字；Windows 支持单实例唤起，深色/浅色任务栏自适应图标与关闭主窗口保留托盘运行。
+- **左键 Popover 面板与顶部低配额预警 HUD**：左键托盘弹出切号与今日遥测面板（支持同工具最高配额一键智能切号、搜索、排序与隐私打码）；5h 配额触及阈值时在屏幕顶部弹出预警 HUD（默认手动确认，支持可选倒计时自动切号）。
 - **多工具统一管理**：支持 **Codex（ChatGPT 官方 OAuth & 第三方 API Key）**、**Claude（官方订阅 & 第三方 API Key）**、**Antigravity（Google OAuth）**。
 - **直接写原生配置 + 自动备份**：切换账号直接写入各工具原生配置文件与系统凭据库，CLI 与桌面端直连；每次覆盖前自动备份到 `~/.wswitch/backups/`（每个文件保留最新 10 份）。
 - **OAuth 登录与多来源导入**：内置 ChatGPT / Antigravity 浏览器 OAuth 登录；支持导入 **Sub2API**、**Codex-Manager**、**cc-switch**、**Antigravity** 导出文件及快照当前 Claude Code 官方登录态。
