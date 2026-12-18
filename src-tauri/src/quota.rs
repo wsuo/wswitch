@@ -770,9 +770,7 @@ pub mod google {
             .map(String::from)
     }
 
-    /// 只展示 Gemini 组的 5h / 每周额度（Claude/GPT 组不看）。
-    /// 格式："5h 剩 67%（3小时后重置） · 周 剩 79%（4天后重置）"
-    pub(crate) fn summarize_groups(body: &Value) -> Option<String> {
+    pub(crate) fn gemini_buckets(body: &Value) -> Option<&Vec<Value>> {
         let groups = body.get("groups")?.as_array()?;
         let group = groups.iter().find(|g| {
             let n = g
@@ -783,7 +781,13 @@ pub mod google {
             n.contains("gemini")
                 || (!n.contains("claude") && !n.contains("gpt") && !n.contains("3p"))
         })?;
-        let buckets = group.get("buckets")?.as_array()?;
+        group.get("buckets")?.as_array()
+    }
+
+    /// 只展示 Gemini 组的 5h / 每周额度（Claude/GPT 组不看）。
+    /// 格式："5h 剩 67%（3小时后重置） · 周 剩 79%（4天后重置）"
+    pub(crate) fn summarize_groups(body: &Value) -> Option<String> {
+        let buckets = gemini_buckets(body)?;
         let find = |win: &str| {
             buckets.iter().find(|b| {
                 b.get("window").and_then(|v| v.as_str()) == Some(win)

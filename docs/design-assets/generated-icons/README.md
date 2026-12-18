@@ -43,3 +43,7 @@
 ## 独立用量统计入口
 
 2026-10-30 增加 `usage-default.png` / `usage-selected.png`，保持灰色/蓝色两态的同组语言。原图：[sources/usage-sheet.png](sources/usage-sheet.png)，提示词：[sources/usage-prompt.md](sources/usage-prompt.md)，裁切记录：[usage-crops.json](usage-crops.json)，检查图：[usage-preview.png](usage-preview.png)。使用 `scripts/crop_usage_icon.py` 复用相同 alpha 裁切规则，完整保留三根分离柱形；透明画布 128×128、主体最长边 104px。图标集现为 11 类、22 枚。
+
+## 状态栏与顶部预警 HUD 图标
+
+2026-12-18 增加 6 组两态透明图标（`eye` / `eye-off` / `bolt` / `search` / `external-link` / `sort`，128×128 RGBA，主体最长边 104px）及 `minimal` 样式托盘单色剪影 `src-tauri/icons/menubar.png`（44×44 RGBA，主体最长边 34px）。原图：[sources/statusbar-sheet.png](sources/statusbar-sheet.png)、[sources/menubar-source.png](sources/menubar-source.png)，裁切记录：[statusbar-crops.json](statusbar-crops.json)，检查图：[statusbar-preview.png](statusbar-preview.png)，脚本：`scripts/crop_statusbar_icons.py`。图标集现为 17 类、34 枚（另加 1 枚菜单栏剪影）。

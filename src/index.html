@@ -6,8 +6,10 @@
 <title>wswitch</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="settings.css">
+<script src="shared.js" defer></script>
 <script src="app.js" defer></script>
 <script src="usage.js" defer></script>
+<script src="prefs.js" defer></script>
 </head>
 <body>
 <aside class="sidebar" aria-label="主导航">
@@ -39,6 +41,84 @@
         <button data-busy="import" onclick="doImport('antigravity')"><span>Antigravity</span><span aria-hidden="true">↓</span></button>
         <button data-busy="import" onclick="doImport('cc-switch')"><span>cc-switch</span><span aria-hidden="true">↓</span></button>
       </div></section>
+      <section id="settings-statusbar" class="settings-section">
+        <div class="section-heading"><h2>状态栏</h2></div>
+        <div class="pref-list">
+          <div class="pref-row">
+            <div class="pref-label"><span class="pref-title">图标样式</span></div>
+            <div id="pref-icon-style" class="pref-seg" role="radiogroup" aria-label="图标样式">
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="icon_style" data-pref-val="bars">三横条</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="icon_style" data-pref-val="columns">三竖柱</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="icon_style" data-pref-val="minimal">纯品牌图标</button>
+            </div>
+          </div>
+          <div id="pref-row-title-mode" class="pref-row">
+            <div class="pref-label"><span class="pref-title">状态栏文字</span></div>
+            <div id="pref-title-mode" class="pref-seg" role="radiogroup" aria-label="状态栏文字">
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="off">关闭</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="lowest">最低工具</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="all">全部</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="codex">Codex</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="claude">Claude</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="title_mode" data-pref-val="google">Antigravity</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-label"><span class="pref-title" title="选择状态栏图标与主进度显示的配额窗口">配额显示周期</span></div>
+            <div id="pref-window" class="pref-seg" role="radiogroup" aria-label="配额显示周期">
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="window" data-pref-val="min">最低瓶颈</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="window" data-pref-val="5h">5h 窗口</button>
+              <button type="button" class="pref-pill" role="radio" aria-checked="false" data-pref-key="window" data-pref-val="7d">7d 窗口</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-label"><label class="pref-title" for="pref-privacy">账号隐私打码</label></div>
+            <div class="pref-control">
+              <code id="pref-privacy-preview" class="pref-preview" aria-live="polite">z***@g***.com</code>
+              <input id="pref-privacy" class="switch" type="checkbox" role="switch" aria-label="账号隐私打码">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="settings-alert" class="settings-section">
+        <div class="section-heading"><h2>低额度提醒</h2></div>
+        <div class="pref-list">
+          <div class="pref-row">
+            <div class="pref-label"><label class="pref-title" for="pref-alert-enabled">5h 低配额提醒</label></div>
+            <div class="pref-control">
+              <button id="pref-alert-preview" type="button" class="pref-preview-btn">预览 HUD</button>
+              <input id="pref-alert-enabled" class="switch" type="checkbox" role="switch" aria-label="5h 低配额提醒">
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-label"><label class="pref-title" for="pref-alert-threshold">触发阈值</label></div>
+            <div class="pref-control">
+              <div class="pref-num-field">
+                <input id="pref-alert-threshold" type="number" min="1" max="50" step="1" inputmode="numeric" value="10" aria-label="触发阈值百分比">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-label">
+              <label class="pref-title" for="pref-auto-switch">倒计时自动切号</label>
+              <span class="pref-warn">开启后倒计时结束将自动切号并重启桌面端</span>
+            </div>
+            <div class="pref-control">
+              <input id="pref-auto-switch" class="switch" type="checkbox" role="switch" aria-label="倒计时自动切号">
+            </div>
+          </div>
+          <div id="pref-row-auto-delay" class="pref-row" hidden>
+            <div class="pref-label"><label class="pref-title" for="pref-auto-delay">自动切号延时</label></div>
+            <div class="pref-control">
+              <div class="pref-num-field">
+                <input id="pref-auto-delay" type="number" min="3" max="60" step="1" inputmode="numeric" value="8" aria-label="自动切号延时秒数">
+                <span>秒</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
   </section>
   <section id="view-usage" aria-labelledby="usage-title" hidden>
     <header class="header"><div class="title-group"><h1 id="usage-title">用量统计</h1></div><div class="actions"><button id="float-widget-btn" type="button" onclick="toggleFloatWidget()" aria-pressed="false" title="显示或隐藏今日请求悬浮窗">悬浮窗</button><button data-busy="usage-refresh" onclick="loadUsage()"><span data-icon="refresh"></span>刷新</button></div></header>

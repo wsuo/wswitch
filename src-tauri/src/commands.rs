@@ -7,9 +7,25 @@ use tauri_plugin_dialog::DialogExt;
 
 /// 切换核心流程：写配置文件 → 更新 active → 刷新额度 → 重建托盘
 pub async fn do_switch(app: &AppHandle, profile_id: &str) -> Result<()> {
+    let tool = {
+        let state = app.state::<AppState>();
+        state.db.get_profile(profile_id)?.tool
+    };
+    let guard = crate::quota_view::try_lock_tool(&tool)
+        .ok_or_else(|| anyhow::anyhow!("{tool} 正在切换中，请稍候"))?;
+    do_switch_with_guard(app, profile_id, guard).await
+}
+
+pub async fn do_switch_with_guard(
+    app: &AppHandle,
+    profile_id: &str,
+    _guard: crate::quota_view::SwitchGuard,
+) -> Result<()> {
     let state = app.state::<AppState>();
     let mut profile = state.db.get_profile(profile_id)?;
     let tool = profile.tool.clone();
+    let privacy = crate::prefs::load(&state.db).privacy;
+    let shown_name = crate::privacy::mask_label(&profile.name, privacy);
 
     // 覆写磁盘配置前，先把磁盘上被桌面端/CLI 轮换过的新 token 收编回 DB
     //（否则一切换，目标账号最新一轮的 refresh_token 就随覆写永久丢失）
@@ -34,7 +50,7 @@ pub async fn do_switch(app: &AppHandle, profile_id: &str) -> Result<()> {
 
     crate::switcher::apply(&state.client, &profile)
         .await
-        .with_context(|| format!("写入 {} 配置失败", profile.name))?;
+        .with_context(|| format!("写入 {} 配置失败", shown_name))?;
 
     state.db.set_active(&tool, profile_id)?;
     log::info!("已切换 {} → {}", tool, profile.name);
@@ -54,7 +70,7 @@ pub async fn do_switch(app: &AppHandle, profile_id: &str) -> Result<()> {
             "wswitch",
             &format!(
                 "已切换到「{}」。正在运行的 CLI 会话需重启后生效",
-                profile.name
+                shown_name
             ),
         );
     }
@@ -310,10 +326,17 @@ pub async fn get_usage_report(
     app: AppHandle,
     start: i64,
     end: i64,
+    privacy: Option<bool>,
 ) -> Result<crate::usage::UsageReport, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app.state::<AppState>();
-        crate::usage::report(&state.db, start, end).map_err(|e| e.to_string())
+        let mut rep = crate::usage::report(&state.db, start, end).map_err(|e| e.to_string())?;
+        if privacy == Some(true) {
+            for acc in &mut rep.accounts {
+                acc.name = crate::privacy::mask_label(&acc.name, true);
+            }
+        }
+        Ok(rep)
     })
     .await
     .map_err(|e| e.to_string())?

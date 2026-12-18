@@ -1,0 +1,137 @@
+{
+  "tools": [
+    {
+      "tool": "codex",
+      "label": "Codex",
+      "active": {
+        "id": "cx-1",
+        "tool": "codex",
+        "name": "alpha@example.com",
+        "kind_label": "ChatGPT",
+        "is_active": true,
+        "sort_index": 0,
+        "five_h": { "remaining": 12.0, "reset_at": 1800003600 },
+        "weekly": { "remaining": 75.0, "reset_at": 1800500000 },
+        "display_pct": 12.0,
+        "effective_pct": 12.0,
+        "summary": "5h-12% 周-75%",
+        "error": null,
+        "fetched_at": 1800000000,
+        "stale": false,
+        "dumb": false
+      },
+      "accounts": [
+        {
+          "id": "cx-1",
+          "tool": "codex",
+          "name": "alpha@example.com",
+          "kind_label": "ChatGPT",
+          "is_active": true,
+          "sort_index": 0,
+          "five_h": { "remaining": 12.0, "reset_at": 1800003600 },
+          "weekly": { "remaining": 75.0, "reset_at": 1800500000 },
+          "display_pct": 12.0,
+          "effective_pct": 12.0,
+          "summary": "5h-12% 周-75%",
+          "error": null,
+          "fetched_at": 1800000000,
+          "stale": false,
+          "dumb": false
+        },
+        {
+          "id": "cx-2",
+          "tool": "codex",
+          "name": "beta@example.com",
+          "kind_label": "ChatGPT",
+          "is_active": false,
+          "sort_index": 1,
+          "five_h": { "remaining": 92.0, "reset_at": 1800018000 },
+          "weekly": { "remaining": 88.0, "reset_at": 1800500000 },
+          "display_pct": 88.0,
+          "effective_pct": 88.0,
+          "summary": "5h-92% 周-88%",
+          "error": null,
+          "fetched_at": 1800000000,
+          "stale": false,
+          "dumb": false
+        }
+      ],
+      "pick": {
+        "id": "cx-2",
+        "tool": "codex",
+        "name": "beta@example.com",
+        "kind_label": "ChatGPT",
+        "is_active": false,
+        "sort_index": 1,
+        "five_h": { "remaining": 92.0, "reset_at": 1800018000 },
+        "weekly": { "remaining": 88.0, "reset_at": 1800500000 },
+        "display_pct": 88.0,
+        "effective_pct": 88.0,
+        "summary": "5h-92% 周-88%",
+        "error": null,
+        "fetched_at": 1800000000,
+        "stale": false,
+        "dumb": false
+      }
+    },
+    {
+      "tool": "claude",
+      "label": "Claude",
+      "active": {
+        "id": "cl-1",
+        "tool": "claude",
+        "name": "claude@example.com",
+        "kind_label": "Claude 订阅",
+        "is_active": true,
+        "sort_index": 0,
+        "five_h": { "remaining": 64.0, "reset_at": 1800010000 },
+        "weekly": { "remaining": 80.0, "reset_at": 1800500000 },
+        "display_pct": 64.0,
+        "effective_pct": 64.0,
+        "summary": "5h-64% 周-80%",
+        "error": null,
+        "fetched_at": 1800000000,
+        "stale": false,
+        "dumb": false
+      },
+      "accounts": [
+        {
+          "id": "cl-1",
+          "tool": "claude",
+          "name": "claude@example.com",
+          "kind_label": "Claude 订阅",
+          "is_active": true,
+          "sort_index": 0,
+          "five_h": { "remaining": 64.0, "reset_at": 1800010000 },
+          "weekly": { "remaining": 80.0, "reset_at": 1800500000 },
+          "display_pct": 64.0,
+          "effective_pct": 64.0,
+          "summary": "5h-64% 周-80%",
+          "error": null,
+          "fetched_at": 1800000000,
+          "stale": false,
+          "dumb": false
+        }
+      ],
+      "pick": null
+    },
+    {
+      "tool": "google",
+      "label": "Antigravity",
+      "active": null,
+      "accounts": [],
+      "pick": null
+    }
+  ],
+  "config": {
+    "icon_style": "bars",
+    "title_mode": "lowest",
+    "window": "min",
+    "privacy": false,
+    "alert_enabled": true,
+    "alert_threshold": 10,
+    "auto_switch": false,
+    "auto_delay": 8
+  },
+  "platform": "macos"
+}

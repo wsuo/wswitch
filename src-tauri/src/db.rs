@@ -235,6 +235,46 @@ impl Db {
         )?;
         Ok(())
     }
+
+    pub fn list_quota_rows(&self) -> Result<std::collections::HashMap<String, QuotaRow>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt = conn.prepare(
+            "SELECT profile_id, summary, detail, error, fetched_at FROM quota_cache",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            let pid: String = r.get(0)?;
+            let summary: String = r.get(1)?;
+            let detail_raw: Option<String> = r.get(2)?;
+            let detail = detail_raw
+                .and_then(|s| serde_json::from_str(&s).ok())
+                .unwrap_or(serde_json::Value::Null);
+            let error: Option<String> = r.get(3)?;
+            let fetched_at: i64 = r.get(4)?;
+            Ok((
+                pid,
+                QuotaRow {
+                    summary,
+                    detail,
+                    error,
+                    fetched_at,
+                },
+            ))
+        })?;
+        let mut out = std::collections::HashMap::new();
+        for r in rows {
+            let (pid, row) = r?;
+            out.insert(pid, row);
+        }
+        Ok(out)
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct QuotaRow {
+    pub summary: String,
+    pub detail: serde_json::Value,
+    pub error: Option<String>,
+    pub fetched_at: i64,
 }
 
 fn row_to_profile(row: &rusqlite::Row) -> rusqlite::Result<Profile> {

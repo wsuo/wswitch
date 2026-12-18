@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wswitch</title>
+<link rel="stylesheet" href="tray.css">
+<script src="shared.js" defer></script>
+<script src="tray.js" defer></script>
+</head>
+<body>
+<div id="tray-panel" class="tray-panel" role="region" aria-label="wswitch 状态栏面板">
+  <header class="tray-header">
+    <div id="tool-pills" class="tool-pills" role="tablist" aria-label="选择工具"></div>
+    <div class="header-actions">
+      <button id="privacy-btn" type="button" class="icon-btn" aria-label="隐私打码" aria-pressed="false" title="开启隐私打码"></button>
+      <button id="refresh-btn" type="button" class="icon-btn" aria-label="刷新额度" title="刷新全部额度"></button>
+      <button id="open-main-btn" type="button" class="icon-btn" aria-label="打开主窗口" title="打开主窗口"></button>
+    </div>
+  </header>
+
+  <div class="subtabs-wrap">
+    <div id="subtabs" class="segmented" role="tablist" aria-label="面板视图">
+      <button type="button" class="seg-btn active" data-tab="switch" role="tab" aria-selected="true">切号</button>
+      <button type="button" class="seg-btn" data-tab="usage" role="tab" aria-selected="false">今日</button>
+    </div>
+  </div>
+
+  <div id="panel-error" class="panel-error" role="alert" hidden></div>
+
+  <main id="tab-switch" class="tab-body">
+    <section id="active-card" class="active-card" aria-label="当前账号"></section>
+
+    <div class="list-subheader">
+      <div class="list-meta">
+        <span class="list-title">账号列表</span>
+        <span id="available-count" class="available-count numeric"></span>
+      </div>
+      <button id="sort-btn" type="button" class="sort-btn" aria-label="切换排序" title="切换排序"></button>
+    </div>
+
+    <div id="search-wrap" class="search-wrap" hidden>
+      <input id="search-input" type="text" class="search-input" placeholder="搜索账号…" aria-label="搜索账号" autocomplete="off" spellcheck="false">
+      <button id="search-clear" type="button" class="search-clear" aria-label="清除搜索" title="清除搜索" hidden></button>
+    </div>
+
+    <div id="account-list" class="account-list" role="list"></div>
+  </main>
+
+  <main id="tab-usage" class="tab-body" hidden>
+    <div id="usage-content" class="usage-content"></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,333 @@
+{
+  "source_size": [
+    1152,
+    864
+  ],
+  "icons": [
+    {
+      "name": "eye",
+      "state": "default",
+      "cell": [
+        0,
+        0,
+        288,
+        288
+      ],
+      "content_bounds": [
+        42,
+        76,
+        250,
+        221
+      ],
+      "component_areas": [
+        8443,
+        3825
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "eye",
+      "state": "selected",
+      "cell": [
+        288,
+        0,
+        576,
+        288
+      ],
+      "content_bounds": [
+        40,
+        76,
+        248,
+        221
+      ],
+      "component_areas": [
+        8475,
+        3821
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "eye-off",
+      "state": "default",
+      "cell": [
+        576,
+        0,
+        864,
+        288
+      ],
+      "content_bounds": [
+        40,
+        66,
+        248,
+        231
+      ],
+      "component_areas": [
+        3902,
+        3435,
+        3417,
+        719,
+        686
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "eye-off",
+      "state": "selected",
+      "cell": [
+        864,
+        0,
+        1152,
+        288
+      ],
+      "content_bounds": [
+        37,
+        66,
+        246,
+        231
+      ],
+      "component_areas": [
+        3893,
+        3429,
+        3434,
+        698,
+        708
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "bolt",
+      "state": "default",
+      "cell": [
+        0,
+        288,
+        288,
+        576
+      ],
+      "content_bounds": [
+        68,
+        39,
+        225,
+        248
+      ],
+      "component_areas": [
+        9734
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "bolt",
+      "state": "selected",
+      "cell": [
+        288,
+        288,
+        576,
+        576
+      ],
+      "content_bounds": [
+        66,
+        40,
+        222,
+        249
+      ],
+      "component_areas": [
+        9731
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "search",
+      "state": "default",
+      "cell": [
+        576,
+        288,
+        864,
+        576
+      ],
+      "content_bounds": [
+        53,
+        54,
+        234,
+        234
+      ],
+      "component_areas": [
+        8472
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "search",
+      "state": "selected",
+      "cell": [
+        864,
+        288,
+        1152,
+        576
+      ],
+      "content_bounds": [
+        51,
+        54,
+        232,
+        235
+      ],
+      "component_areas": [
+        8482
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "external-link",
+      "state": "default",
+      "cell": [
+        0,
+        576,
+        288,
+        864
+      ],
+      "content_bounds": [
+        57,
+        56,
+        234,
+        232
+      ],
+      "component_areas": [
+        4134,
+        7088
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "external-link",
+      "state": "selected",
+      "cell": [
+        288,
+        576,
+        576,
+        864
+      ],
+      "content_bounds": [
+        56,
+        56,
+        232,
+        232
+      ],
+      "component_areas": [
+        4105,
+        7034
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "sort",
+      "state": "default",
+      "cell": [
+        576,
+        576,
+        864,
+        864
+      ],
+      "content_bounds": [
+        50,
+        63,
+        237,
+        225
+      ],
+      "component_areas": [
+        4601,
+        4631
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    },
+    {
+      "name": "sort",
+      "state": "selected",
+      "cell": [
+        864,
+        576,
+        1152,
+        864
+      ],
+      "content_bounds": [
+        48,
+        63,
+        234,
+        225
+      ],
+      "component_areas": [
+        4594,
+        4561
+      ],
+      "canvas": [
+        128,
+        128
+      ],
+      "effective_max": 104
+    }
+  ],
+  "menubar": {
+    "source_size": [
+      1024,
+      1024
+    ],
+    "content_bounds": [
+      106,
+      151,
+      918,
+      866
+    ],
+    "component_areas": [
+      97830,
+      97171,
+      51193,
+      51529
+    ],
+    "canvas": [
+      44,
+      44
+    ],
+    "effective_max": 34
+  }
+}

@@ -1,17 +1,24 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod alert;
 mod commands;
 mod db;
 mod float;
+mod hud;
 mod import;
 mod iq;
 mod models;
 mod monitor;
 mod oauth;
+mod panel;
 mod platform;
+mod prefs;
+mod privacy;
 mod quota;
+mod quota_view;
 mod switcher;
 mod tray;
+mod tray_render;
 mod usage;
 mod warmup;
 #[cfg(target_os = "windows")]
@@ -170,6 +177,16 @@ fn main() {
             commands::set_float_tool,
             commands::resize_float_widget,
             commands::show_float_menu,
+            quota_view::get_tray_snapshot,
+            quota_view::smart_switch,
+            panel::hide_tray_panel,
+            prefs::get_statusbar_config,
+            prefs::set_statusbar_config,
+            hud::get_alert,
+            hud::alert_confirm,
+            hud::alert_dismiss,
+            hud::alert_preview,
+            hud::resize_hud,
         ])
         .build(tauri::generate_context!())
         .expect("构建 Tauri 应用失败")

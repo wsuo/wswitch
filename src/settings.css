@@ -101,3 +101,27 @@ details[open] > summary::after { transform:rotate(225deg); vertical-align:0; }
 #view-usage { animation:usage-enter 180ms cubic-bezier(.2,.7,.2,1); }
 #float-widget-btn.active { background:#eaf3ff; border-color:#b8d6ff; color:#1565d8; }
 @media(prefers-reduced-motion:reduce) { #view-usage { animation:none; } }
+
+.pref-list { border:1px solid var(--line); border-radius:12px; background:#fff; overflow:hidden; }
+.pref-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 18px; }
+.pref-row + .pref-row { border-top:1px solid var(--line); }
+.pref-label { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.pref-title { font-size:13px; font-weight:550; color:var(--ink); }
+.pref-warn { font-size:11px; color:#b45309; }
+.pref-control { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.pref-seg { display:inline-flex; flex-wrap:wrap; padding:4px; gap:4px; background:#f1f3f6; border-radius:10px; }
+.pref-pill { border:0; background:transparent; min-height:30px; padding:5px 11px; border-radius:7px; color:var(--muted); font-size:12px; font-weight:500; transition:background .15s,color .15s,box-shadow .15s; }
+.pref-pill:hover { background:#ffffff80; color:var(--ink); border-color:transparent; }
+.pref-pill.active { background:#fff; color:var(--ink); font-weight:550; box-shadow:0 1px 3px #18213314; }
+.pref-preview { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+.pref-preview-btn { min-height:30px; padding:5px 10px; font-size:12px; }
+.pref-num-field { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #dce1e9; border-radius:8px; padding:0 10px; min-height:34px; }
+.pref-num-field input { width:44px; min-height:32px; padding:0!important; border:0!important; background:transparent!important; text-align:right; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; font-size:13px; }
+.pref-num-field input::-webkit-inner-spin-button,.pref-num-field input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.pref-num-field input[type=number] { -moz-appearance:textfield; }
+.pref-num-field:focus-within { outline:3px solid #2496fd40; border-color:var(--blue); }
+.pref-num-field input:focus-visible { outline:0; }
+.pref-num-field span { font-size:12px; color:var(--muted); user-select:none; }
+input.switch { cursor:pointer; }
+@media(max-width:650px) { .pref-row { flex-direction:column; align-items:flex-start; gap:10px; } .pref-control { width:100%; justify-content:flex-end; } }
+@media(prefers-reduced-motion:reduce) { .pref-pill { transition:none; } }

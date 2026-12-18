@@ -250,12 +250,13 @@ test('fast period changes discard slower outdated query responses', async () => 
   assert.match(nodes.get('monitor-stats').innerHTML,/LATEST/);
   assert.match(nodes.get('usage-accounts-count').textContent,/2 次请求/);
 });
-test('settings exposes only login and imports, usage is a separate bottom navigation entry', () => {
+test('settings exposes login, imports, statusbar and alert sections; usage is a separate bottom navigation entry', () => {
   const { run,nodes } = ui();run("showView('settings')");
   assert.equal(nodes.get('view-usage').hidden,true);
   assert.equal(nodes.get('view-settings').hidden,false);
   const html=readFileSync('src/index.html','utf8');
   assert.match(html,/id="usage-nav"/);assert.match(html,/class="sidebar-footer"/);
+  assert.match(html,/id="settings-statusbar"/);assert.match(html,/id="settings-alert"/);
   assert.doesNotMatch(html,/manual-section|add-form|f-payload|settings-usage|data-settings-tab/);
   assert.doesNotMatch(readFileSync('src/app.js','utf8'),/submitAdd/);
 });
@@ -486,3 +487,7 @@ test('pending OAuth login can be superseded by a fresh login or explicitly cance
   assert.equal(nodes.get('settings-cancel-login').hidden, true);
   assert.equal(nodes.get('toast').textContent, '已取消登录');
 });
+
+require('./statusbar-panel.test.cjs');
+require('./statusbar-hud.test.cjs');
+require('./statusbar-prefs.test.cjs');

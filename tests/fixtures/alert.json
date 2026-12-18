@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "fingerprint": "codex|cx-1|3000000",
+      "tool": "codex",
+      "tool_label": "Codex",
+      "account_id": "cx-1",
+      "account_name": "alpha@example.com",
+      "remaining_5h": 6.0,
+      "reset_at": 1800003600,
+      "pick_id": "cx-2",
+      "pick_name": "beta@example.com",
+      "pick_pct": 88.0
+    }
+  ],
+  "auto_switch": false,
+  "auto_delay": 8,
+  "deadline_ms": null,
+  "is_preview": false
+}
