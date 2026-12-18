@@ -2,9 +2,9 @@
   color-scheme: light;
   --ink: #182133;
   --muted: #7a8497;
-  --line: rgba(24, 33, 51, 0.09);
-  --surface: rgba(247, 248, 250, 0.78);
-  --surface-strong: rgba(255, 255, 255, 0.94);
+  --line: #e6eaf0;
+  --surface: #f7f8fa;
+  --surface-strong: #ffffff;
   --blue: #2496fd;
   --green: #16a877;
   --orange: #f08243;
@@ -27,7 +27,7 @@ html, body {
 }
 
 body {
-  padding: 6px;
+  padding: 0;
 }
 
 button, input {
@@ -105,12 +105,10 @@ button:hover:not(:disabled) .app-icon .icon-selected {
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(24, 33, 51, 0.11);
-  box-shadow: 0 14px 36px rgba(24, 33, 51, 0.16), 0 2px 8px rgba(24, 33, 51, 0.06);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #dce1e9;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -516,18 +514,18 @@ button:hover:not(:disabled) .app-icon .icon-selected {
   padding: 7px 9px;
   border-radius: 10px;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.52);
+  background: #f8f9fb;
   transition: background 140ms ease, border-color 140ms ease;
 }
 
 .account-row:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: var(--line);
+  background: #f1f5f9;
+  border-color: #dce1e9;
 }
 
 .account-row.is-active {
-  background: rgba(36, 150, 253, 0.09);
-  border-color: rgba(36, 150, 253, 0.22);
+  background: #eef5ff;
+  border-color: #bfdbfe;
 }
 
 .row-main {
