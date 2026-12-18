@@ -7,7 +7,7 @@ use tauri::{
 };
 
 pub const TRAY_PANEL_LABEL: &str = "tray-panel";
-const PANEL_WIDTH: f64 = 360.0;
+const PANEL_WIDTH: f64 = 392.0;
 const PANEL_HEIGHT: f64 = 520.0;
 const BLUR_DEBOUNCE: Duration = Duration::from_millis(250);
 

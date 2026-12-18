@@ -118,32 +118,34 @@ button:hover:not(:disabled) .app-icon .icon-selected {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px 8px;
+  gap: 6px;
+  padding: 9px 10px 8px;
   border-bottom: 1px solid var(--line);
 }
 
 .tool-pills {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
 
 .tool-pill {
-  height: 28px;
-  padding: 0 8px;
+  height: 27px;
+  padding: 0 7px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 550;
+  gap: 4px;
+  flex-shrink: 0;
   color: var(--muted);
   border: 1px solid transparent;
 }
 
 .tool-pill .app-icon {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
 }
 
 .tool-pill:hover {
@@ -167,8 +169,8 @@ button:hover:not(:disabled) .app-icon .icon-selected {
 }
 
 .icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border-radius: 8px;
   color: var(--muted);
@@ -391,6 +393,10 @@ button:hover:not(:disabled) .app-icon .icon-selected {
   color: var(--muted);
   box-shadow: none;
   opacity: 1;
+}
+
+.smart-switch-btn:not(:disabled) .app-icon img {
+  filter: brightness(0) invert(1);
 }
 
 .smart-switch-btn span {
